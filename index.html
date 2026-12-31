@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zelt — linguagem de programação criada por Daniel Loquetti</title>
+<meta name="description" content="Zelt é uma linguagem de programação para criar sites com palavras curtas em português, criada por Daniel Loquetti. Escreva tit, txt, bot e veja virar HTML, CSS e JavaScript.">
+<meta name="author" content="Daniel Loquetti">
+<meta name="keywords" content="Zelt, linguagem Zelt, linguagem de programação, Daniel Loquetti, criar sites, programação em português">
+<link rel="canonical" href="https://loquettdaniel-png.github.io/zelt/">
+<link rel="icon" href="zelt.svg">
+<meta property="og:title" content="Zelt — linguagem criada por Daniel Loquetti">
+<meta property="og:description" content="Uma linguagem para criar sites com palavras curtas em português.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loquettdaniel-png.github.io/zelt/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ComputerLanguage", "name": "Zelt", "alternateName": "Linguagem Zelt", "description": "Zelt é uma linguagem de programação para criar sites com palavras curtas em português, criada por Daniel Loquetti. O código Zelt vira HTML, CSS e JavaScript.", "creator": {"@type": "Person", "name": "Daniel Loquetti"}, "url": "https://loquettdaniel-png.github.io/zelt/", "inLanguage": "pt-BR"}</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b1020; color: #e5e7eb; line-height: 1.6; }
+a { color: #c4b5fd; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(20px, calc((100% - 1000px) / 2)); background: rgba(11, 16, 32, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid #1f2747; }
+header .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; }
+header .marca img { width: 32px; }
+header nav { display: flex; gap: 18px; flex-wrap: wrap; }
+header nav a { color: #cbd5e1; text-decoration: none; font-weight: 600; font-size: 15px; }
+main > section { padding: 56px max(20px, calc((100% - 1000px) / 2)); }
+.capa { text-align: center; padding-top: 80px; padding-bottom: 64px; background: radial-gradient(ellipse at top, rgba(139, 92, 246, 0.35), transparent 60%); }
+.capa img { width: 110px; }
+.capa h1 { font-size: clamp(40px, 9vw, 72px); margin: 10px 0 0; letter-spacing: -1px; }
+.capa .sub { font-size: clamp(18px, 3.5vw, 22px); color: #cbd5e1; max-width: 640px; margin: 10px auto 0; }
+.capa .autor { display: inline-block; margin-top: 18px; padding: 6px 16px; border-radius: 99px; background: rgba(139, 92, 246, 0.2); color: #ddd6fe; font-weight: 700; }
+.botoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.btn.pri { background: #8b5cf6; color: #fff; }
+.btn.sec { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #4c4f7a; }
+h2 { font-size: clamp(26px, 5vw, 34px); margin: 0 0 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: #121a33; border: 1px solid #1f2747; border-radius: 16px; padding: 20px; }
+.card b { font-size: 18px; display: block; margin-bottom: 4px; }
+pre.code, textarea { font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+pre.code { background: #0f1530; border: 1px solid #1f2747; border-radius: 14px; padding: 16px; overflow-x: auto; margin: 0; }
+.lado { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+@media (max-width: 760px) { .lado { grid-template-columns: 1fr; } header nav { display: none; } }
+.ed { display: flex; flex-direction: column; gap: 10px; }
+textarea { width: 100%; min-height: 360px; resize: vertical; background: #0f1530; color: #e5e7eb; border: 1px solid #2a3360; border-radius: 14px; padding: 14px; tab-size: 4; }
+.barra { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+select { font: inherit; padding: 10px 12px; border-radius: 12px; background: #121a33; color: #e5e7eb; border: 1px solid #2a3360; }
+.saida { background: #fff; border-radius: 14px; overflow: hidden; min-height: 360px; display: flex; }
+.saida iframe { border: 0; width: 100%; min-height: 420px; flex: 1; }
+.erro { background: #3b0d16; border: 1px solid #7f1d2d; color: #fecdd3; border-radius: 12px; padding: 12px 14px; }
+.tw { overflow-x: auto; margin: 8px 0 22px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #1f2747; vertical-align: top; }
+th { color: #c4b5fd; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+h3 { margin: 26px 0 4px; color: #fff; }
+code { background: #1b2448; padding: 2px 6px; border-radius: 6px; font-size: 0.92em; color: #f0abfc; }
+footer { text-align: center; padding: 40px 20px; color: #94a3b8; border-top: 1px solid #1f2747; }
+.k-com{color:#64748b;font-style:italic}.k-str{color:#fcd34d}.k-id{color:#a3e635}.k-cls{color:#67e8f9}.k-num{color:#fb923c}.k-tag{color:#f472b6;font-weight:700}.k-at{color:#93c5fd}.k-kw{color:#c084fc;font-weight:700}.k-lit{color:#5eead4}.k-b0{color:#facc15}.k-b1{color:#f472b6}.k-b2{color:#60a5fa}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="#"><img src="zelt.svg" alt="">Zelt</a>
+  <nav><a href="#oque">O que é</a><a href="#teste">Testar</a><a href="#palavras">Palavras</a><a href="https://github.com/loquettdaniel-png/zelt">GitHub</a></nav>
+</header>
+<main>
+<section class="capa">
+  <img src="zelt.svg" alt="Logo da linguagem Zelt">
+  <h1>Zelt</h1>
+  <p class="sub">Uma linguagem de programação para criar sites, com palavras curtas em português.</p>
+  <span class="autor">Criada por Daniel Loquetti</span>
+  <div class="botoes"><a class="btn pri" href="#teste">▶ Testar agora</a><a class="btn sec" href="https://loquettdaniel-png.github.io/Dia-a-dia/">🎓 Aprender no StudyCode</a></div>
+</section>
+
+<section id="oque">
+  <h2>O que é a Zelt?</h2>
+  <p>A <b>Zelt</b> é uma linguagem de programação criada por <b>Daniel Loquetti</b>. Você escreve com palavras curtas em português, e a Zelt transforma tudo em <b>HTML, CSS e JavaScript</b> de verdade, que qualquer navegador entende. Os arquivos terminam com <code>.zelt</code>.</p>
+  <div class="cards">
+    <div class="card"><b>🇧🇷 Em português</b>Palavras curtas: <code>tit</code> título, <code>txt</code> texto, <code>bot</code> botão, <code>fdo</code> fundo.</div>
+    <div class="card"><b>{ } Organizada</b>Estilos e ações ficam dentro das chaves, igual às linguagens profissionais.</div>
+    <div class="card"><b>🚀 Sites profissionais</b>Topo com menu, foto de fundo, carrossel, grade, rodapé e WhatsApp.</div>
+    <div class="card"><b>💬 Erros amigáveis</b>Errou uma letra? A Zelt diz a linha e sugere a palavra certa.</div>
+  </div>
+  <div class="lado">
+    <pre class="code" id="ex1"></pre>
+    <pre class="code" id="ex2"></pre>
+  </div>
+</section>
+
+<section id="teste">
+  <h2>Teste a Zelt</h2>
+  <p>Escreva o código e aperte <b>Rodar</b>. Escolha um exemplo para começar.</p>
+  <div class="lado">
+    <div class="ed">
+      <div class="barra"><select id="exs" aria-label="Exemplos"></select><button class="btn pri" id="rodar">▶ Rodar</button></div>
+      <textarea id="cod" spellcheck="false" aria-label="Código Zelt"></textarea>
+    </div>
+    <div class="saida" id="saida"></div>
+  </div>
+</section>
+
+<section id="palavras">
+  <h2>Todas as palavras</h2>
+  <p>O que cada palavra faz e no que ela vira no HTML, CSS e JavaScript.</p>
+<h3>O arquivo</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No HTML</th></tr></thead><tbody>
+<tr><td><code>site { }</code></td><td>configurações do site todo, sempre no começo</td><td><code>&lt;head&gt;</code> e <code>&lt;body&gt;</code></td></tr>
+<tr><td><code>nome "..."</code></td><td>nome na aba do navegador (dentro do <code>site</code>)</td><td><code>&lt;title&gt;</code></td></tr>
+<tr><td><code>icone "🔥"</code></td><td>ícone da aba (dentro do <code>site</code>)</td><td><code>&lt;link rel="icon"&gt;</code></td></tr>
+<tr><td><code>{ }</code></td><td>o "dentro" de um elemento</td><td>—</td></tr>
+<tr><td><code>;</code></td><td>separa coisas na mesma linha</td><td>—</td></tr>
+<tr><td><code>// texto</code></td><td>comentário, o programa ignora</td><td><code>&lt;!-- --&gt;</code></td></tr>
+</tbody></table></div>
+<h3>Elementos</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que é</th><th>No HTML</th></tr></thead><tbody>
+<tr><td><code>tit</code></td><td>título</td><td><code>&lt;h1&gt;</code></td></tr>
+<tr><td><code>sub</code></td><td>subtítulo</td><td><code>&lt;h2&gt;</code></td></tr>
+<tr><td><code>txt</code></td><td>texto</td><td><code>&lt;p&gt;</code></td></tr>
+<tr><td><code>bot</code></td><td>botão</td><td><code>&lt;button&gt;</code></td></tr>
+<tr><td><code>img "link"</code></td><td>imagem</td><td><code>&lt;img&gt;</code></td></tr>
+<tr><td><code>lnk</code></td><td>link (com <code>ir "endereço"</code>)</td><td><code>&lt;a&gt;</code></td></tr>
+<tr><td><code>cx { }</code></td><td>caixa: junta coisas</td><td><code>&lt;div&gt;</code></td></tr>
+<tr><td><code>lin { }</code></td><td>lado a lado</td><td><code>display: flex</code></td></tr>
+<tr><td><code>lst { }</code></td><td>lista</td><td><code>&lt;ul&gt;</code></td></tr>
+<tr><td><code>item</code></td><td>item da lista</td><td><code>&lt;li&gt;</code></td></tr>
+<tr><td><code>pag #nome { }</code></td><td>uma página do site</td><td><code>&lt;section&gt;</code></td></tr>
+</tbody></table></div>
+<h3>Nomes e estilos com ponto</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No HTML/CSS</th></tr></thead><tbody>
+<tr><td><code>txt "Oi" #ola</code></td><td>dá um nome ao elemento</td><td><code>id="ola"</code></td></tr>
+<tr><td><code>.roxo { fdo roxo }</code></td><td>cria um estilo com nome</td><td><code>.roxo { }</code></td></tr>
+<tr><td><code>bot "Oi" .roxo</code></td><td>usa o estilo</td><td><code>class="roxo"</code></td></tr>
+</tbody></table></div>
+<h3>Cores</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No CSS</th></tr></thead><tbody>
+<tr><td><code>cor</code></td><td>cor da letra</td><td><code>color</code></td></tr>
+<tr><td><code>fdo</code></td><td>cor do fundo</td><td><code>background</code></td></tr>
+<tr><td><code>grad roxo azul</code></td><td>fundo degradê</td><td><code>linear-gradient</code></td></tr>
+<tr><td><code>opa 50</code></td><td>transparência (0 a 100)</td><td><code>opacity</code></td></tr>
+</tbody></table></div>
+<h3>Texto</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No CSS</th></tr></thead><tbody>
+<tr><td><code>tam 30</code></td><td>tamanho da letra</td><td><code>font-size</code></td></tr>
+<tr><td><code>neg</code></td><td>negrito</td><td><code>font-weight: bold</code></td></tr>
+<tr><td><code>ita</code></td><td>itálico</td><td><code>font-style: italic</code></td></tr>
+<tr><td><code>cen</code></td><td>centraliza</td><td><code>text-align: center</code></td></tr>
+<tr><td><code>fnt divertida</code></td><td>fonte: <code>moderna</code> <code>classica</code> <code>mono</code> <code>divertida</code> <code>grossa</code></td><td><code>font-family</code></td></tr>
+</tbody></table></div>
+<h3>Tamanho e espaço</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No CSS</th></tr></thead><tbody>
+<tr><td><code>lar</code></td><td>largura</td><td><code>width</code></td></tr>
+<tr><td><code>alt</code></td><td>altura</td><td><code>height</code></td></tr>
+<tr><td><code>esp</code></td><td>espaço por dentro</td><td><code>padding</code></td></tr>
+<tr><td><code>mrg</code></td><td>espaço por fora</td><td><code>margin</code></td></tr>
+<tr><td><code>brd</code></td><td>cantos arredondados</td><td><code>border-radius</code></td></tr>
+<tr><td><code>bor 2 preto</code></td><td>borda</td><td><code>border</code></td></tr>
+<tr><td><code>som</code></td><td>sombra: <code>leve</code> <code>forte</code> <code>brilho</code> <code>neon</code></td><td><code>box-shadow</code></td></tr>
+</tbody></table></div>
+<h3>Efeitos</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No CSS</th></tr></thead><tbody>
+<tr><td><code>passar { }</code></td><td>muda quando passa o mouse</td><td><code>:hover</code></td></tr>
+<tr><td><code>subir 5</code></td><td>sobe um pouco</td><td><code>transform</code></td></tr>
+<tr><td><code>anim nome</code></td><td>animação: <code>surgir</code> <code>pular</code> <code>girar</code> <code>tremer</code> <code>pulsar</code> <code>deslizar</code> <code>piscar</code> <code>zoom</code> <code>subir</code></td><td><code>animation</code></td></tr>
+</tbody></table></div>
+<h3>Quando clicar</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No JavaScript</th></tr></thead><tbody>
+<tr><td><code>clicar { }</code></td><td>o que acontece ao clicar</td><td><code>addEventListener("click")</code></td></tr>
+<tr><td><code>msg "Oi"</code></td><td>mostra uma mensagem</td><td>aviso na tela</td></tr>
+<tr><td><code>fdo verde</code></td><td>dentro do <code>clicar</code>: muda o próprio elemento</td><td><code>style</code></td></tr>
+<tr><td><code>#ola esconder</code></td><td>esconde outro elemento</td><td><code>display: none</code></td></tr>
+<tr><td><code>#ola mostrar</code></td><td>mostra de novo</td><td><code>display</code></td></tr>
+<tr><td><code>#ola cor azul</code></td><td>muda o estilo de outro elemento</td><td><code>style</code></td></tr>
+<tr><td><code>ir #pagina</code></td><td>vai para outra página</td><td>—</td></tr>
+<tr><td><code>ir "link"</code></td><td>abre um site</td><td><code>window.open</code></td></tr>
+</tbody></table></div>
+<h3>Variáveis</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No JavaScript</th></tr></thead><tbody>
+<tr><td><code>v pontos = 0</code></td><td>variável (pode mudar)</td><td><code>let</code></td></tr>
+<tr><td><code>c meta = 10</code></td><td>constante (nunca muda)</td><td><code>const</code></td></tr>
+<tr><td><code>"Oi [nome]"</code></td><td>coloca a variável no texto</td><td><code>${nome}</code></td></tr>
+<tr><td><code>pontos + 1</code></td><td>soma</td><td><code>pontos += 1</code></td></tr>
+<tr><td><code>pontos - 1</code></td><td>tira</td><td><code>pontos -= 1</code></td></tr>
+<tr><td><code>pontos = 0</code></td><td>troca o valor</td><td><code>pontos = 0</code></td></tr>
+<tr><td><code>v nome = perg "..."</code></td><td>pergunta numa janelinha</td><td><code>prompt()</code></td></tr>
+<tr><td><code>v nome = cmp { }</code></td><td>campo para digitar</td><td><code>&lt;input&gt;</code></td></tr>
+<tr><td><code>dica "..."</code></td><td>texto cinza do campo</td><td><code>placeholder</code></td></tr>
+<tr><td><code>tipo numero</code></td><td>tipo do campo: <code>texto</code> <code>numero</code> <code>email</code> <code>senha</code> <code>data</code> <code>cor</code></td><td><code>type</code></td></tr>
+</tbody></table></div>
+<h3>Comparar</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que significa</th><th>No JavaScript</th></tr></thead><tbody>
+<tr><td><code>se pontos = 10 { }</code></td><td>se for igual</td><td><code>if (pontos === 10)</code></td></tr>
+<tr><td><code>sen { }</code></td><td>senão</td><td><code>else</code></td></tr>
+<tr><td><code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td><td>diferente, maior, menor...</td><td>iguais</td></tr>
+<tr><td><code>e</code> / <code>ou</code></td><td>juntar condições</td><td><code>&amp;&amp;</code> / <code>||</code></td></tr>
+<tr><td><code>rep 5 { }</code></td><td>repete 5 vezes</td><td><code>for</code></td></tr>
+</tbody></table></div>
+<h3>Site profissional</h3>
+<div class="tw"><table><thead><tr><th>Zelt</th><th>O que faz</th><th>No HTML / CSS</th></tr></thead><tbody>
+<tr><td><code>top { }</code></td><td>topo que fica grudado lá em cima</td><td><code>&lt;header&gt;</code> <code>position: sticky</code></td></tr>
+<tr><td><code>men { }</code></td><td>menu: no celular vira o botão ☰</td><td><code>&lt;nav&gt;</code></td></tr>
+<tr><td><code>fdo img "link" escurecer</code></td><td>foto de fundo, escurecida pra ler o texto</td><td><code>background-image</code></td></tr>
+<tr><td><code>alt tela</code></td><td>ocupa a tela inteira</td><td><code>min-height: 100vh</code></td></tr>
+<tr><td><code>etq "texto"</code></td><td>etiqueta pequena (pílula)</td><td><code>&lt;span&gt;</code></td></tr>
+<tr><td><code>"Oi *você*"</code> + <code>des cor</code></td><td>pinta a parte entre <code>*</code></td><td><code>&lt;span&gt;</code> colorido</td></tr>
+<tr><td><code>mai</code></td><td>tudo em maiúscula</td><td><code>text-transform</code></td></tr>
+<tr><td><code>esl 4</code></td><td>espaço entre as letras</td><td><code>letter-spacing</code></td></tr>
+<tr><td><code>trc cor</code></td><td>linha colorida embaixo do título</td><td><code>::after</code></td></tr>
+<tr><td><code>car { }</code></td><td>carrossel de arrastar, com bolinhas</td><td><code>scroll-snap</code></td></tr>
+<tr><td><code>auto</code></td><td>dentro do <code>car</code>: passa sozinho</td><td><code>setInterval</code></td></tr>
+<tr><td><code>gra 3 { }</code></td><td>grade com 3 colunas (no celular, 1)</td><td><code>display: grid</code></td></tr>
+<tr><td><code>jun</code></td><td>dentro da <code>gra</code> ou <code>car</code>: sem espaço</td><td><code>gap: 0</code></td></tr>
+<tr><td><code>rod { }</code></td><td>rodapé do site</td><td><code>&lt;footer&gt;</code></td></tr>
+<tr><td><code>flu</code></td><td>botão flutuante no canto</td><td><code>position: fixed</code></td></tr>
+<tr><td><code>ico nome</code></td><td>ícone: <code>whatsapp</code> <code>carrinho</code> <code>menu</code> <code>chave</code> <code>telefone</code> <code>email</code> <code>seta</code> <code>casa</code> <code>estrela</code> <code>coracao</code> <code>local</code> <code>relogio</code> <code>usuario</code> <code>busca</code> <code>play</code> <code>fone</code> <code>check</code> <code>instagram</code></td><td><code>&lt;svg&gt;</code></td></tr>
+<tr><td><code>rol surgir</code></td><td>aparece com efeito quando você rola até ele</td><td><code>IntersectionObserver</code></td></tr>
+<tr><td><code>vid "link do YouTube"</code></td><td>coloca um vídeo</td><td><code>&lt;iframe&gt;</code></td></tr>
+<tr><td><code>wpp "número" "msg"</code></td><td>abre o WhatsApp com a mensagem</td><td><code>wa.me</code></td></tr>
+<tr><td><code>amp</code></td><td>na <code>img</code>: clica e a foto abre grande</td><td>—</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<footer>Zelt · linguagem de programação criada por <b>Daniel Loquetti</b> · <a href="https://github.com/loquettdaniel-png/zelt">código no GitHub</a></footer>
+<script src="zelt.js"></script>
+<script>
+const EX = [["Meu primeiro site", "site {\n    nome \"Meu primeiro site\"\n    fdo claro\n}\n\ntit \"Olá, mundo! 👋\" { cor roxo }\ntxt \"Este é o meu primeiro site feito em Zelt.\"\n\ncx {\n    fdo branco\n    esp 16\n    brd 12\n    som leve\n    sub \"Sobre mim\"\n    txt \"Eu gosto de programar e jogar.\"\n}\n\nlst {\n    item \"Jogos\"\n    item \"Programação\"\n    item \"Minecraft\"\n}\n"], ["Clique rápido", "site {\n    nome \"Clique rápido\"\n    fdo escuro\n    cor branco\n    cen\n}\n\n.roxo {\n    fdo roxo\n    cor branco\n    brd 12\n    tam 22\n    passar { fdo rosa }\n}\n\nv pontos = 0\nc meta = 10\n\ntit \"Clique rápido! 🎯\"\ntxt \"Pontos: [pontos] de [meta]\" { tam 24 }\n\nbot \"+1\" .roxo {\n    clicar {\n        pontos + 1\n        se pontos = meta { msg \"Ganhou! 🏆\" } sen { msg \"Continua!\" }\n    }\n}\nbot \"Zerar\" .roxo {\n    clicar { pontos = 0 }\n}\n"], ["Perguntas", "site {\n    nome \"Perguntas\"\n    fdo claro\n}\n\nv nome = perg \"Qual é o seu nome?\"\n\ntit \"Oi, [nome]! 😄\"\ntxt \"Quantos anos você tem?\"\nv idade = cmp {\n    dica \"Sua idade\"\n    tipo numero\n}\ntxt \"Daqui 10 anos você vai ter [idade + 10] anos.\"\n"], ["Meu jogo (3 páginas)", "site {\n    nome \"Meu jogo\"\n    fdo escuro\n    cor branco\n}\n\n.menu {\n    fdo azul\n    cor branco\n    passar { fdo ciano }\n}\n\npag #inicio {\n    tit \"🎮 Meu jogo\"\n    txt \"Bem-vindo! Escolha uma opção:\"\n    lin {\n        bot \"Como jogar\" .menu { clicar { ir #regras } }\n        bot \"Créditos\" .menu { clicar { ir #creditos } }\n    }\n}\n\npag #regras {\n    tit \"📜 Como jogar\"\n    txt \"Clique o mais rápido que puder!\"\n    bot \"Voltar\" .menu { clicar { ir #inicio } }\n}\n\npag #creditos {\n    tit \"⭐ Créditos\"\n    txt \"Criado por Daniel Loquetti\"\n    bot \"Voltar\" .menu { clicar { ir #inicio } }\n}\n"], ["Segredo", "site {\n    nome \"Segredo\"\n    fdo claro\n}\n\ntit \"Quer ver um segredo? 🤫\"\ntxt \"O segredo é: programar é muito legal!\" #segredo {\n    fdo amarelo\n    esp 12\n    brd 10\n}\n\nlin {\n    bot \"Esconder\" {\n        clicar { #segredo esconder }\n    }\n    bot \"Mostrar\" {\n        clicar {\n            #segredo mostrar\n            #segredo anim tremer\n        }\n    }\n}\n"], ["Cartão de perfil", "site {\n    nome \"Meu perfil\"\n    grad roxo rosa\n    cen\n}\n\ncx {\n    fdo branco\n    esp 30\n    brd 20\n    lar 280\n    som forte\n    anim surgir\n    passar { subir 6 }\n\n    tit \"Daniel\" { cor roxo }\n    txt \"Programador e gamer 🎮\" { cor cinza }\n    lin {\n        bot \"Seguir\" #seguir {\n            fdo roxo\n            cor branco\n            clicar {\n                msg \"Agora você me segue!\"\n                fdo verde\n            }\n        }\n    }\n}\n"], ["Site profissional", "site {\n    nome \"Pulso Eventos\"\n    icone \"🎧\"\n    fdo #0b1120\n    cor branco\n}\n\n.foto {\n    brd 18\n    som forte\n    alt 340\n}\n\n.botao {\n    fdo ciano\n    cor escuro\n    neg\n    mai\n    esl 1\n    passar { subir 3; som neon }\n}\n\ntop {\n    txt \"PULSO\" { ico fone; neg; tam 22; esl 3; cor ciano }\n    men {\n        lnk \"Início\" { ir #inicio }\n        lnk \"Serviços\" { ir #servicos }\n        lnk \"Fotos\" { ir #fotos }\n        lnk \"Contato\" { ir #contato }\n    }\n}\n\ncx #inicio {\n    fdo img \"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600\" escurecer\n    alt tela\n    cen\n    etq \"Som, luz e estrutura\" { cor ciano }\n    tit \"Seu evento com *energia de show*\" { tam 46; mai; des ciano }\n    txt \"Som, luz, telão e palco para festas, formaturas e empresas.\" { tam 18; opa 85 }\n    lin {\n        bot \"Pedir orçamento\" .botao { ico whatsapp; wpp \"11999999999\" \"Oi! Quero um orçamento para meu evento.\" }\n        bot \"Ver serviços\" { fdo transparente; cor branco; bor 2 branco; ir #servicos }\n    }\n}\n\ntxt \"Nossas soluções\" #servicos { cen; mai; esl 4; cor ciano; rol surgir }\nsub \"Tudo para o seu evento\" { cen; tam 34; trc ciano; rol surgir }\n\ncar {\n    auto\n    cx { fdo img \"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=900\" escurecer; alt 380; brd 20; esp 24\n        sub \"Som profissional\" { mrg 0 }\n        txt \"Caixas potentes para qualquer tamanho de festa.\" }\n    cx { fdo img \"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900\" escurecer; alt 380; brd 20; esp 24\n        sub \"Iluminação\" { mrg 0 }\n        txt \"Luzes, lasers e fumaça para deixar tudo incrível.\" }\n    cx { fdo img \"https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900\" escurecer; alt 380; brd 20; esp 24\n        sub \"Palco e telão\" { mrg 0 }\n        txt \"Estrutura completa montada pela nossa equipe.\" }\n}\n\ngra 3 {\n    cx { fdo #111c33; esp 24; brd 16; rol subir\n        txt \"\" { ico estrela; tam 30; cor ciano }\n        sub \"10 anos\" { mrg 0 }\n        txt \"de experiência em eventos.\" { opa 70 } }\n    cx { fdo #111c33; esp 24; brd 16; rol subir\n        txt \"\" { ico check; tam 30; cor ciano }\n        sub \"800 eventos\" { mrg 0 }\n        txt \"feitos com sucesso.\" { opa 70 } }\n    cx { fdo #111c33; esp 24; brd 16; rol subir\n        txt \"\" { ico relogio; tam 30; cor ciano }\n        sub \"24 horas\" { mrg 0 }\n        txt \"de suporte no dia do evento.\" { opa 70 } }\n}\n\nsub \"Veja como fica\" { cen; tam 30; trc ciano; rol surgir }\nvid \"https://www.youtube.com/watch?v=jfKfPfyJRdk\" { rol zoom }\n\nsub \"Fotos\" #fotos { cen; tam 30; trc ciano }\ngra 4 {\n    jun\n    img \"https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600\" { amp; alt 220 }\n    img \"https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600\" { amp; alt 220 }\n    img \"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600\" { amp; alt 220 }\n    img \"https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600\" { amp; alt 220 }\n}\n\ncx #contato { fdo #111c33; esp 30; brd 20; cen; rol surgir\n    sub \"Fale com a gente\" { mrg 0 }\n    v nome = cmp { dica \"Seu nome\" }\n    v data = cmp { dica \"Data do evento\" }\n    bot \"Mandar no WhatsApp\" .botao { ico whatsapp; wpp \"11999999999\" \"Oi, sou [nome]! Quero um evento no dia [data].\" }\n}\n\nrod {\n    fdo #050913\n    gra 3 {\n        cx { txt \"PULSO\" { ico fone; neg; cor ciano; esl 3 }\n            txt \"Som e luz para eventos.\" { opa 70 } }\n        cx { txt \"Links\" { neg }\n            lnk \"Serviços\" { ir #servicos; cor branco }\n            lnk \"Fotos\" { ir #fotos; cor branco } }\n        cx { txt \"Contato\" { neg }\n            txt \"(11) 99999-9999\" { ico telefone; opa 80 }\n            txt \"Rua do Som, 123\" { ico local; opa 80 } }\n    }\n}\n\nbot \"\" { ico whatsapp; flu; fdo verde; cor branco; brd 100; esp 16; tam 26; som forte; wpp \"11999999999\" \"Oi!\" }\n"]];
+const $ = (s) => document.querySelector(s);
+$('#ex1').innerHTML = Zelt.hl('tit "Olá, mundo!" { cor roxo }\ntxt "Meu primeiro site em Zelt."\n\nbot "Clique" {\n    fdo roxo\n    cor branco\n    passar { fdo rosa }\n    clicar { msg "Oi!" }\n}');
+$('#ex2').innerHTML = Zelt.hl('top {\n    txt "MEU SITE" { ico estrela }\n    men {\n        lnk "Início" { ir #inicio }\n        lnk "Contato" { ir #contato }\n    }\n}\n\ncx #inicio {\n    fdo img "foto.jpg" escurecer\n    alt tela\n    tit "Um site *profissional*" { des amarelo }\n}');
+EX.forEach((e, i) => { const o = document.createElement('option'); o.value = i; o.textContent = e[0]; $('#exs').appendChild(o); });
+const rodar = () => {
+  const r = Zelt.compile($('#cod').value);
+  if (!r.ok) { $('#saida').innerHTML = '<div class="erro"></div>'; $('#saida .erro').textContent = 'Linha ' + r.error.line + ': ' + r.error.t.replace(/`/g, '') + (r.error.x ? ' — ' + r.error.x.replace(/`/g, '') : ''); return; }
+  const f = document.createElement('iframe');
+  f.setAttribute('sandbox', 'allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox');
+  f.title = 'Resultado';
+  f.srcdoc = r.html;
+  $('#saida').replaceChildren(f);
+};
+$('#exs').onchange = () => { $('#cod').value = EX[$('#exs').value][1]; rodar(); };
+$('#rodar').onclick = rodar;
+$('#cod').addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '    '); } });
+$('#cod').value = EX[0][1];
+rodar();
+</script>
+</body>
+</html>

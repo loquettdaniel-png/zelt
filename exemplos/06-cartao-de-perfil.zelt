@@ -1,0 +1,28 @@
+site {
+    nome "Meu perfil"
+    grad roxo rosa
+    cen
+}
+
+cx {
+    fdo branco
+    esp 30
+    brd 20
+    lar 280
+    som forte
+    anim surgir
+    passar { subir 6 }
+
+    tit "Daniel" { cor roxo }
+    txt "Programador e gamer 🎮" { cor cinza }
+    lin {
+        bot "Seguir" #seguir {
+            fdo roxo
+            cor branco
+            clicar {
+                msg "Agora você me segue!"
+                fdo verde
+            }
+        }
+    }
+}

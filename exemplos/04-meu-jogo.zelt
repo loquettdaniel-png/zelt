@@ -1,0 +1,32 @@
+site {
+    nome "Meu jogo"
+    fdo escuro
+    cor branco
+}
+
+.menu {
+    fdo azul
+    cor branco
+    passar { fdo ciano }
+}
+
+pag #inicio {
+    tit "🎮 Meu jogo"
+    txt "Bem-vindo! Escolha uma opção:"
+    lin {
+        bot "Como jogar" .menu { clicar { ir #regras } }
+        bot "Créditos" .menu { clicar { ir #creditos } }
+    }
+}
+
+pag #regras {
+    tit "📜 Como jogar"
+    txt "Clique o mais rápido que puder!"
+    bot "Voltar" .menu { clicar { ir #inicio } }
+}
+
+pag #creditos {
+    tit "⭐ Créditos"
+    txt "Criado por Daniel Loquetti"
+    bot "Voltar" .menu { clicar { ir #inicio } }
+}

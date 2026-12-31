@@ -1,0 +1,14 @@
+site {
+    nome "Perguntas"
+    fdo claro
+}
+
+v nome = perg "Qual é o seu nome?"
+
+tit "Oi, [nome]! 😄"
+txt "Quantos anos você tem?"
+v idade = cmp {
+    dica "Sua idade"
+    tipo numero
+}
+txt "Daqui 10 anos você vai ter [idade + 10] anos."

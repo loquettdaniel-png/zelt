@@ -1,0 +1,22 @@
+site {
+    nome "Meu primeiro site"
+    fdo claro
+}
+
+tit "Olá, mundo! 👋" { cor roxo }
+txt "Este é o meu primeiro site feito em Zelt."
+
+cx {
+    fdo branco
+    esp 16
+    brd 12
+    som leve
+    sub "Sobre mim"
+    txt "Eu gosto de programar e jogar."
+}
+
+lst {
+    item "Jogos"
+    item "Programação"
+    item "Minecraft"
+}

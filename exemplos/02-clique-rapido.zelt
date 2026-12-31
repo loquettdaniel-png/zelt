@@ -1,0 +1,30 @@
+site {
+    nome "Clique rápido"
+    fdo escuro
+    cor branco
+    cen
+}
+
+.roxo {
+    fdo roxo
+    cor branco
+    brd 12
+    tam 22
+    passar { fdo rosa }
+}
+
+v pontos = 0
+c meta = 10
+
+tit "Clique rápido! 🎯"
+txt "Pontos: [pontos] de [meta]" { tam 24 }
+
+bot "+1" .roxo {
+    clicar {
+        pontos + 1
+        se pontos = meta { msg "Ganhou! 🏆" } sen { msg "Continua!" }
+    }
+}
+bot "Zerar" .roxo {
+    clicar { pontos = 0 }
+}

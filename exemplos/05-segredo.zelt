@@ -1,0 +1,23 @@
+site {
+    nome "Segredo"
+    fdo claro
+}
+
+tit "Quer ver um segredo? 🤫"
+txt "O segredo é: programar é muito legal!" #segredo {
+    fdo amarelo
+    esp 12
+    brd 10
+}
+
+lin {
+    bot "Esconder" {
+        clicar { #segredo esconder }
+    }
+    bot "Mostrar" {
+        clicar {
+            #segredo mostrar
+            #segredo anim tremer
+        }
+    }
+}

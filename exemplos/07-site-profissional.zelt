@@ -1,0 +1,110 @@
+site {
+    nome "Pulso Eventos"
+    icone "🎧"
+    fdo #0b1120
+    cor branco
+}
+
+.foto {
+    brd 18
+    som forte
+    alt 340
+}
+
+.botao {
+    fdo ciano
+    cor escuro
+    neg
+    mai
+    esl 1
+    passar { subir 3; som neon }
+}
+
+top {
+    txt "PULSO" { ico fone; neg; tam 22; esl 3; cor ciano }
+    men {
+        lnk "Início" { ir #inicio }
+        lnk "Serviços" { ir #servicos }
+        lnk "Fotos" { ir #fotos }
+        lnk "Contato" { ir #contato }
+    }
+}
+
+cx #inicio {
+    fdo img "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600" escurecer
+    alt tela
+    cen
+    etq "Som, luz e estrutura" { cor ciano }
+    tit "Seu evento com *energia de show*" { tam 46; mai; des ciano }
+    txt "Som, luz, telão e palco para festas, formaturas e empresas." { tam 18; opa 85 }
+    lin {
+        bot "Pedir orçamento" .botao { ico whatsapp; wpp "11999999999" "Oi! Quero um orçamento para meu evento." }
+        bot "Ver serviços" { fdo transparente; cor branco; bor 2 branco; ir #servicos }
+    }
+}
+
+txt "Nossas soluções" #servicos { cen; mai; esl 4; cor ciano; rol surgir }
+sub "Tudo para o seu evento" { cen; tam 34; trc ciano; rol surgir }
+
+car {
+    auto
+    cx { fdo img "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=900" escurecer; alt 380; brd 20; esp 24
+        sub "Som profissional" { mrg 0 }
+        txt "Caixas potentes para qualquer tamanho de festa." }
+    cx { fdo img "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900" escurecer; alt 380; brd 20; esp 24
+        sub "Iluminação" { mrg 0 }
+        txt "Luzes, lasers e fumaça para deixar tudo incrível." }
+    cx { fdo img "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900" escurecer; alt 380; brd 20; esp 24
+        sub "Palco e telão" { mrg 0 }
+        txt "Estrutura completa montada pela nossa equipe." }
+}
+
+gra 3 {
+    cx { fdo #111c33; esp 24; brd 16; rol subir
+        txt "" { ico estrela; tam 30; cor ciano }
+        sub "10 anos" { mrg 0 }
+        txt "de experiência em eventos." { opa 70 } }
+    cx { fdo #111c33; esp 24; brd 16; rol subir
+        txt "" { ico check; tam 30; cor ciano }
+        sub "800 eventos" { mrg 0 }
+        txt "feitos com sucesso." { opa 70 } }
+    cx { fdo #111c33; esp 24; brd 16; rol subir
+        txt "" { ico relogio; tam 30; cor ciano }
+        sub "24 horas" { mrg 0 }
+        txt "de suporte no dia do evento." { opa 70 } }
+}
+
+sub "Veja como fica" { cen; tam 30; trc ciano; rol surgir }
+vid "https://www.youtube.com/watch?v=jfKfPfyJRdk" { rol zoom }
+
+sub "Fotos" #fotos { cen; tam 30; trc ciano }
+gra 4 {
+    jun
+    img "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600" { amp; alt 220 }
+    img "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600" { amp; alt 220 }
+    img "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600" { amp; alt 220 }
+    img "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600" { amp; alt 220 }
+}
+
+cx #contato { fdo #111c33; esp 30; brd 20; cen; rol surgir
+    sub "Fale com a gente" { mrg 0 }
+    v nome = cmp { dica "Seu nome" }
+    v data = cmp { dica "Data do evento" }
+    bot "Mandar no WhatsApp" .botao { ico whatsapp; wpp "11999999999" "Oi, sou [nome]! Quero um evento no dia [data]." }
+}
+
+rod {
+    fdo #050913
+    gra 3 {
+        cx { txt "PULSO" { ico fone; neg; cor ciano; esl 3 }
+            txt "Som e luz para eventos." { opa 70 } }
+        cx { txt "Links" { neg }
+            lnk "Serviços" { ir #servicos; cor branco }
+            lnk "Fotos" { ir #fotos; cor branco } }
+        cx { txt "Contato" { neg }
+            txt "(11) 99999-9999" { ico telefone; opa 80 }
+            txt "Rua do Som, 123" { ico local; opa 80 } }
+    }
+}
+
+bot "" { ico whatsapp; flu; fdo verde; cor branco; brd 100; esp 16; tam 26; som forte; wpp "11999999999" "Oi!" }
